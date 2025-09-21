@@ -1,0 +1,18 @@
+{% extends '_base.html' %}
+{% block title %}Log In{% endblock title %}
+
+{% block content %}
+    <h1 style="padding-left: 180px">Signup</h1>
+    {% if user.is_authenticated %}
+        <h3>You have already logged in</h3>
+        <h4>First log out from this account and then try to sign up for another account</h4>
+    {% else %}
+        <form method="POST">
+            {% csrf_token %}
+            <table>
+                {{ form.as_table }}
+            </table>
+            <button type="submit" class="btn btn-success" style="margin-left: 120px">Submit</button>
+        </form>
+    {% endif %}
+{% endblock content %}

@@ -9,7 +9,6 @@ class CustomUserAdmin(UserAdmin):
     add_form = CustomUserCreationForm
     form = CustomUserChangeForm
     model = CustomUser
-    list_display = ('username', 'first_name', 'last_name', 'age')
     fieldsets = UserAdmin.fieldsets + (
         (None, {'fields': ('age',)}),
     )
@@ -22,6 +21,7 @@ class CustomUserAdmin(UserAdmin):
             },
         ),
     )
+    list_display = ('username', 'first_name', 'last_name', 'age')
 
 
 admin.site.register(CustomUser, CustomUserAdmin)
