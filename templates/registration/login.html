@@ -1,4 +1,6 @@
 {% extends '_base.html' %}
+{% load crispy_forms_tags %}
+
 {% block title %}Log In{% endblock title %}
 
 {% block content %}
@@ -9,9 +11,7 @@
     {% else %}
         <form method="POST">
             {% csrf_token %}
-            <table>
-                {{ form.as_table }}
-            </table>
+            {{ form|crispy }}
             <button type="submit" class="btn btn-success" style="margin-left: 120px">Submit</button>
         </form>
     {% endif %}
