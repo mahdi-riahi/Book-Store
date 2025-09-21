@@ -14,5 +14,8 @@
             {{ form|crispy }}
             <button type="submit" class="btn btn-success" style="margin-left: 120px">Submit</button>
         </form>
+        <div>
+                <a href="{% url 'password_reset' %}">Forgot password?</a> | <a href="{% url 'signup' %}" class="btn">Signup</a>
+        </div>
     {% endif %}
 {% endblock content %}

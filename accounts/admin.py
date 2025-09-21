@@ -21,7 +21,7 @@ class CustomUserAdmin(UserAdmin):
             },
         ),
     )
-    list_display = ('username', 'first_name', 'last_name', 'age')
+    list_display = ('username', 'email', 'age')
 
 
 admin.site.register(CustomUser, CustomUserAdmin)
