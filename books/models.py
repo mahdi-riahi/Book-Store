@@ -9,4 +9,4 @@ class Book(models.Model):
     # picture = models.ImageField()
 
     def __str__(self):
-        return self.title
+        return f"{self.author} | {self.title}"
