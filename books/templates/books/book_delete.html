@@ -1,11 +1,11 @@
 {% extends '_base.html' %}
-{% block title %}Delete Book: {{ book.title }}{% endblock %}
+{% block title %}حذف کتاب {{ book.title }}{% endblock %}
 {% block content %}
     <h1>آیا مطمعنید که میخواهید این کتاب را برای همیشه حذف کنید؟</h1>
     <p>{{ book }}</p>
     <form action="" method="POST">
         {% csrf_token %}
-        <input type="submit" value="Yes, Delete" class="btn btn-danger">
+        <input type="submit" value="بله، حذف کن" class="btn btn-danger">
     </form>
-    <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-primary">No, Go back</a>
+    <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-primary">خیر، برگرد به عقب</a>
 {% endblock content %}

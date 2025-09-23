@@ -1,17 +1,17 @@
 {% extends '_base.html' %}
 {% load crispy_forms_tags %}
 
-{% block title %}Add/Update a new book{% endblock title %}
+{% block title %}اضافه/بروزرسانی کتاب{% endblock title %}
 
 {% block content %}
     <h1 style="padding-left: 180px">
-        {% if url_name == 'create' %}Add new book
-        {% else %}Update book
+        {% if url_name == 'create' %}اضافه کردن کتاب
+        {% else %}بروزرسانی کتاب
         {% endif %}
     </h1>
         <form method="POST">
             {% csrf_token %}
             {{ form|crispy }}
-            <button type="submit" class="btn btn-success" style="margin-left: 120px">Submit</button>
+            <button type="submit" class="btn btn-success" style="margin-left: 120px">ارسال</button>
         </form>
 {% endblock content %}

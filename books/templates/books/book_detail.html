@@ -11,6 +11,10 @@
         </div>
         <div class="card-footer text-body-secondary">
             {{ book.price }} دلار|USD
+            <div class="container" style="text-align: right;">
+                <a href="{% url 'book_update' book.id %}" class="btn btn-outline-warning">ویرایش</a>
+                <a href="{% url 'book_delete' book.id %}" class="btn btn-outline-danger">حذف کتاب</a>
+            </div>
         </div>
     </div> <br>
 {% endblock %}
