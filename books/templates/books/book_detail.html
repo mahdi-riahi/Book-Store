@@ -1,7 +1,7 @@
 {% extends '_base.html' %}
 {% block title %}جزییات کتاب {{ book.title }}{% endblock %}
 {% block content %}
-    <div class="card text-center col-9">
+    <div class="card text-center col-9 mt-5">
         <div class="card-header" style="text-align: right">
             <h2>{{ book.title }}</h2>
             <h4>{{ book.author }}</h4>
@@ -17,4 +17,5 @@
             </div>
         </div>
     </div> <br>
+        <a href="{% url 'books_list' %}" class="btn btn-outline-dark">بازگشت به لیست کتابها</a>
 {% endblock %}

@@ -1,7 +1,11 @@
 {% extends '_base.html' %}
 {% load crispy_forms_tags %}
 
-{% block title %}اضافه/بروزرسانی کتاب{% endblock title %}
+{% block title %}
+    {% if url_name == 'create' %} اضافه کردن کتاب جدید
+    {% else %}ویرایش کتاب {{ book.title }}
+    {% endif %}
+{% endblock title %}
 
 {% block content %}
     <h1 style="padding-left: 180px">

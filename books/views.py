@@ -23,14 +23,14 @@ def book_create_view(request):
     form = BookForm(request.POST or None)
     if form.is_valid():
         book = form.save()
-        return redirect(reverse('book_detail', args=[book.id, ]))
-    return render(request, 'books/book_create.html', {'form': form, 'url_name': 'create'})
+        return redirect(book.get_absolute_url())
+    return render(request, 'books/book_create_update.html', {'form': form, 'url_name': 'create'})
 
 
 class BookUpdateView(generic.UpdateView):
     model = Book
-    form_class = BookForm
-    template_name = 'books/book_create.html'
+    fields = ('title', 'author', 'description',)
+    template_name = 'books/book_create_update.html'
 
 
 class BookDeleteView(generic.DeleteView):

@@ -7,5 +7,5 @@
         {% csrf_token %}
         <input type="submit" value="بله، حذف کن" class="btn btn-danger">
     </form>
-    <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-primary">خیر، برگرد به عقب</a>
+    <a href="{{ book.get_absolute_url }}" class="btn btn-outline-primary">خیر، برگرد به عقب</a>
 {% endblock content %}
