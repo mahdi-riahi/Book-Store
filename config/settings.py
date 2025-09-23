@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     # my local apps
     "accounts",
     "pages",
+    "books",
 ]
 
 MIDDLEWARE = [
