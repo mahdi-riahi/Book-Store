@@ -1,0 +1,16 @@
+{% extends '_base.html' %}
+{% block title %}جزییات کتاب {{ book.title }}{% endblock %}
+{% block content %}
+    <div class="card text-center col-9">
+        <div class="card-header" style="text-align: right">
+            <h2>{{ book.title }}</h2>
+            <h4>{{ book.author }}</h4>
+        </div>
+        <div class="card-body" style="text-align: right">
+            <p>{{ book.description }}</p>
+        </div>
+        <div class="card-footer text-body-secondary">
+            {{ book.price }} دلار|USD
+        </div>
+    </div> <br>
+{% endblock %}
