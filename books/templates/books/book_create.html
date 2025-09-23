@@ -1,10 +1,14 @@
 {% extends '_base.html' %}
 {% load crispy_forms_tags %}
 
-{% block title %}Add a new book{% endblock title %}
+{% block title %}Add/Update a new book{% endblock title %}
 
 {% block content %}
-    <h1 style="padding-left: 180px">Form</h1>
+    <h1 style="padding-left: 180px">
+        {% if url_name == 'create' %}Add new book
+        {% else %}Update book
+        {% endif %}
+    </h1>
         <form method="POST">
             {% csrf_token %}
             {{ form|crispy }}

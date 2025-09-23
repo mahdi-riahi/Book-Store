@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, reverse, redirect
 from django.views import generic
+from django.urls import reverse_lazy
 
 from .models import Book
 from .forms import BookForm
@@ -23,4 +24,16 @@ def book_create_view(request):
     if form.is_valid():
         book = form.save()
         return redirect(reverse('book_detail', args=[book.id, ]))
-    return render(request, 'books/book_create.html', {'form': form})
+    return render(request, 'books/book_create.html', {'form': form, 'url_name': 'create'})
+
+
+class BookUpdateView(generic.UpdateView):
+    model = Book
+    form_class = BookForm
+    template_name = 'books/book_create.html'
+
+
+class BookDeleteView(generic.DeleteView):
+    model = Book
+    template_name = 'books/book_delete.html'
+    success_url = reverse_lazy('books_list')
