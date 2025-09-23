@@ -3,7 +3,7 @@
 
 {% block title %}
     {% if url_name == 'create' %} اضافه کردن کتاب جدید
-    {% else %}ویرایش کتاب {{ book.title }}
+    {% else %}ویرایش کتاب {{ book.title|capfirst }}
     {% endif %}
 {% endblock title %}
 

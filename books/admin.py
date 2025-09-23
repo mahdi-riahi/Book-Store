@@ -5,7 +5,7 @@ from .models import Book
 
 class BookAdmin(admin.ModelAdmin):
     ordering = ('title', 'price', )
-    # list_display = ('title', 'author', 'price', )
+    list_display = ('title', 'author', 'price', )
 
 
 admin.site.register(Book, BookAdmin)

@@ -22,11 +22,11 @@
             {% for book in books_list %}
                 <div class="card text-center">
                     <div class="card-header" style="text-align: right">
-                        <a href="{{ book.get_absolute_url }}"><h2>{{ book.title }}</h2></a>
-                        <h4>{{ book.author }}</h4>
+                        <a href="{{ book.get_absolute_url }}"><h2>{{ book.title|title }}</h2></a>
+                        <h4>{{ book.author|title }}</h4>
                     </div>
                     <div class="card-body" style="text-align: right">
-                        <p>{{ book.description }}</p>
+                        <p>{{ book.description|capfirst }}</p>
                     </div>
                     <div class="card-footer text-body-secondary">
                         {{ book.price }} دلار|USD

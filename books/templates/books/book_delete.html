@@ -1,8 +1,8 @@
 {% extends '_base.html' %}
-{% block title %}حذف کتاب {{ book.title }}{% endblock %}
+{% block title %}حذف کتاب {{ book.title|capfirst }}{% endblock %}
 {% block content %}
     <h1>آیا مطمعنید که میخواهید این کتاب را برای همیشه حذف کنید؟</h1>
-    <p>{{ book }}</p>
+    <p>{{ book.title|title }}</p>
     <form action="" method="POST">
         {% csrf_token %}
         <input type="submit" value="بله، حذف کن" class="btn btn-danger">
