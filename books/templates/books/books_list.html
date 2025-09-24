@@ -26,7 +26,7 @@
                         <h4>{{ book.author|title }}</h4>
                     </div>
                     <div class="card-body" style="text-align: right">
-                        <p>{{ book.description|capfirst }}</p>
+                        <p>{{ book.description|truncatewords:20 }}</p>
                     </div>
                     <div class="card-footer text-body-secondary">
                         {{ book.price }} دلار|USD

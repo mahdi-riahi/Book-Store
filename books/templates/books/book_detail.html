@@ -6,8 +6,8 @@
             <h2>{{ book.title|title }}</h2>
             <h4>{{ book.author|title }}</h4>
         </div>
-        <div class="card-body" style="text-align: right">
-            <p>{{ book.description|capfirst }}</p>
+        <div class="card-body" style="text-align: left">
+            <p>{{ book.description|capfirst|linebreaks }}</p>
         </div>
         <div class="card-footer text-body-secondary">
             {{ book.price }} دلار|USD
