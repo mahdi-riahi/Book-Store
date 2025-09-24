@@ -1,16 +1,17 @@
 {% extends '_base.html' %}
+{% load book_tags %}
 {% block title %}جزییات کتاب {{ book.title }}{% endblock %}
 {% block content %}
     <div class="card text-center col-9 mt-5">
         <div class="card-header" style="text-align: right">
-            <h2>{{ book.title|title }}</h2>
+            <h2>{{ book.title|capfirst }}</h2>
             <h4>{{ book.author|title }}</h4>
         </div>
         <div class="card-body" style="text-align: left">
-            <p>{{ book.description|capfirst|linebreaks }}</p>
+            <p>{{ book.description|capitalize_sentences|linebreaksbr }}</p>
         </div>
         <div class="card-footer text-body-secondary">
-            {{ book.price }} دلار|USD
+            {{ book.price|join_2_element:"دلار|USD" }}
             <div class="container" style="text-align: right;">
                 <a href="{% url 'book_update' book.id %}" class="btn btn-outline-warning">ویرایش</a>
                 <a href="{% url 'book_delete' book.id %}" class="btn btn-outline-danger">حذف کتاب</a>
