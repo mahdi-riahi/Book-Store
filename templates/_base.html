@@ -29,11 +29,19 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="navbar-nav">
-                <a class="nav-link active" aria-current="page" href="#">خانه</a>
-                <a class="nav-link" href="#">اضافه کردن کتاب</a>
+                <a class="nav-link active" aria-current="page" href="{% url 'books_list' %}">خانه</a>
+                <a class="nav-link" href="{% url 'book_create' %}">اضافه کردن کتاب</a>
             </div>
         </div>
-        <div class="mx-2 text-white">خوش آمدی محمدهادی | <a class="link-light text-decoration-none" href="#">خروج</a>
+        {% if user.is_authenticated %}
+            <div class="mx-2 text-white">
+            خوش آمدی {{ user.username }} | <form method="POST" action="{% url 'logout' %}" style="float:left;">
+                {% csrf_token %}
+                <button type="submit"  class="btn btn-secondary btn-sm">خروج</button>
+            </form>
+        {% else %}
+        <div class="mx2 text-white"><a href="{% url 'login' %}" class="btn btn-primary">ورود</a> | <a href="{% url 'signup' %}" class="btn btn-success">ثبت نام</a></div>
+        {% endif %} 
         </div>
     </div>
 </nav>
