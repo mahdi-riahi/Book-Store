@@ -1,41 +1,37 @@
 {% extends '_base.html' %}
 {% block title %}لیست کتاب ها{% endblock %}
 {% block content %}
-    <div class="container">
 
-        <div class="col-4" style="float: right">
-            <div class="card text-center">
-                <div class="card-header">
-                    <h1>کتاب جدید اضافه کنید!</h1>
-                </div>
-                <div class="card-body">
-                    کتابی که میخواستی رو پیدا نکردی؟<br>
-                    برو بریم به فروشگاه اضافه کنیم :)
-                </div>
-                <div class="card-footer">
-                    <a href="{% url 'book_create' %}" class="btn btn-info">ساخت کتاب جدید</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-7 mt-5">
+    <div class="container mt-4">
+        <div class="row flex-row-reverse justify-content-md-center">
             {% for book in books_list %}
-                <div class="card text-center">
-                    <div class="card-header" style="text-align: right">
-                        <a href="{{ book.get_absolute_url }}"><h2>{{ book.title|title }}</h2></a>
-                        <h4>{{ book.author|title }}</h4>
-                    </div>
-                    <div class="card-body" style="text-align: right">
-                        <p>{{ book.description|truncatewords:20 }}</p>
-                    </div>
-                    <div class="card-footer text-body-secondary">
-                        {{ book.price }} دلار|USD
-                        <div class="container" style="text-align: right">
+
+                <div class="card m-2" style="max-width: 45%">
+                    <div class="row g-0 h-100" dir="rtl">
+                        <div class="col-md-4 mt-5">
+                            <img src="https://dkstatics-public.digikala.com/digikala-products/532683.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                                 class="img-fluid rounded-start" alt="...">
+                        </div>
+                        <div class="col-md-8 h-100">
+                            <div class="d-flex flex-column justify-content-between h-100">
+                                <div class="card-body">
+                                    <h3 class="card-title"><strong><a
+                                            href="{{ book.get_absolute_url }}">{{ book.title|title }}</a></strong></h3>
+                                    <p class="card-text pt-3">{{ book.description|truncatewords:30 }}</p>
+                                    <p class="text-muted">نویسنده: {{ book.author|title }}</p>
+                                    <p>{{ book.price }}تومان</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div> <br>
+                </div>
             {% endfor %}
         </div>
-
     </div>
+
 {% endblock %}
+
+book.title|title
+
+
+book.price
