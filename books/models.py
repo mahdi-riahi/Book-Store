@@ -3,10 +3,10 @@ from django.urls import reverse
 
 
 class Book(models.Model):
-    title = models.CharField(max_length=100, null=False, blank=False,)
-    author = models.CharField(max_length=100, null=False, blank=False,)
-    description = models.TextField(null=False, blank=False,)
-    price = models.DecimalField(decimal_places=2, max_digits=5)  # 999.99 $ xxx.xx
+    title = models.CharField(max_length=100, null=False, blank=False, verbose_name='عنوان')
+    author = models.CharField(max_length=100, null=False, blank=False, verbose_name='نویسنده')
+    description = models.TextField(null=False, blank=False, verbose_name='توضیحات')
+    price = models.DecimalField(decimal_places=2, max_digits=5, verbose_name='بهای کتاب')  # 999.99 $ xxx.xx
     # picture = models.ImageField()
 
     def __str__(self):
