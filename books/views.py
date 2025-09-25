@@ -19,18 +19,16 @@ def book_detail_view(request, pk):
     return render(request, 'books/book_detail.html', context={'book': book})
 
 
-def book_create_view(request):
-    form = BookForm(request.POST or None)
-    if form.is_valid():
-        book = form.save()
-        return redirect(book.get_absolute_url())
-    return render(request, 'books/book_create_update.html', {'form': form, 'url_name': 'create'})
+class BookCreateView(generic.CreateView):
+    model = Book
+    fields = ('title', 'author', 'description', 'price', 'cover', )
+    template_name = 'books/book_create.html'
 
 
 class BookUpdateView(generic.UpdateView):
     model = Book
-    fields = ('title', 'author', 'description',)
-    template_name = 'books/book_create_update.html'
+    fields = ('title', 'author', 'description', 'price', 'cover', )
+    template_name = 'books/book_update.html'
 
 
 class BookDeleteView(generic.DeleteView):

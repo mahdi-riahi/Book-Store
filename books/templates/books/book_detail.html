@@ -1,5 +1,6 @@
 {% extends '_base.html' %}
 {% load book_tags %}
+{% load static %}
 {% block title %}جزییات کتاب {{ book.title }}{% endblock %}
 {% block content %}
 
@@ -10,8 +11,8 @@
                     <div class="row w-sm-75 w-100">
                         <div class="col-xs-12 col-md-5 d-flex justify-content-center">
                             <div style="height: 250px; width: 200px">
-                                <img src="https://www.iranketab.ir/Images/ProductImages/b9f4676f013e4ad29adecd4c945a5433.jpg"
-                                     class="img-fluid rounded-start" alt="...">
+                                    <img src="{% if book.cover %}{{ book.cover.url }}{% else %}{% static 'icons/book.png' %}{% endif %}"
+                                         class="img-fluid rounded-start shadow" alt="...">
                             </div>
                         </div>
                         <div class="col-xs-12 col-md-6 text-center text-md-end mt-md-1 mt-4">

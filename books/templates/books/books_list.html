@@ -1,4 +1,5 @@
 {% extends '_base.html' %}
+{% load static %}
 {% block title %}لیست کتاب ها{% endblock %}
 {% block content %}
 
@@ -9,14 +10,18 @@
                 <div class="card m-2" style="max-width: 45%">
                     <div class="row g-0 h-100" dir="rtl">
                         <div class="col-md-4 mt-5">
-                            <img src="https://dkstatics-public.digikala.com/digikala-products/532683.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+                            <a href="{{ book.get_absolute_url }}">
+                            <img src="
+                                    {% if book.cover %}{{ book.cover.url }}{% else %}{% static 'icons/book.png' %}{% endif %}"
                                  class="img-fluid rounded-start" alt="...">
+                            </a>
                         </div>
                         <div class="col-md-8 h-100">
                             <div class="d-flex flex-column justify-content-between h-100">
                                 <div class="card-body">
                                     <h3 class="card-title"><strong>
-                                        <a href="{{ book.get_absolute_url }}" class="text-decoration-none">{{ book.title|title }}</a></strong></h3>
+                                        <a href="{{ book.get_absolute_url }}"
+                                           class="text-decoration-none">{{ book.title|title }}</a></strong></h3>
                                     <p class="card-text pt-3">{{ book.description|truncatewords:30 }}</p>
                                     <p class="text-muted">نویسنده: {{ book.author|title }}</p>
                                     <p>{{ book.price }}تومان</p>
