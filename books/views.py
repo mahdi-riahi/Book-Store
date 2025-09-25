@@ -9,6 +9,7 @@ from .forms import BookForm
 class BooksListView(generic.ListView):
     template_name = 'books/books_list.html'
     context_object_name = 'books_list'
+    paginate_by = 6
 
     def get_queryset(self):
         return Book.objects.all().order_by('-id')
