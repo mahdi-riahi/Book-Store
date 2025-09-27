@@ -18,3 +18,37 @@
     /* CUSTOM WIDTHS */
     .w-sm-75 { width: 75%!important; }
 }
+
+.star-rating {
+    font-size: 1.2rem;
+    unicode-bidi: bidi-override;
+    direction: rtl;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    color: #ddd;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+    color: #ffc107;
+}
+
+.star-rating-display {
+    color: #ffc107;
+}
+
+.star-rating-display .bi-star-fill {
+    color: #ffc107;
+}
+
+.star-rating-display .bi-star {
+    color: #dee2e6;
+}

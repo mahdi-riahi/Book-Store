@@ -18,19 +18,24 @@ class Book(models.Model):
 
 
 class Comment(models.Model):
-    # RATES = (
-    #     (1, 'Terrible'),
-    #     (2, 'Bad'),
-    #     (3, 'Average'),
-    #     (4, 'Good'),
-    #     (5, 'Awesome'),
-    # )
+    RATES = (
+        (1, 'افتضاح - 1/5 - ☆☆☆☆⭐'),
+        (2, 'ضعیف - 2/5 - ☆☆☆⭐⭐'),
+        (3, 'متوسط - 3/5 - ☆☆⭐⭐⭐'),
+        (4, 'خوب - 4/5 - ☆⭐⭐⭐⭐'),
+        (5, 'عالی - 5/5 - ⭐⭐⭐⭐⭐'),
+    )
+    RECOMMENDATIONS = (
+        (True, 'بله'),
+        (False, 'خیر'),
+    )
     user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE)
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='comments')
     text = models.TextField(verbose_name=f'نظر شما درباره این کتاب')
     datetime_created = models.DateTimeField(auto_now_add=True)
-    # rate = models.PositiveIntegerField(choices=RATES, blank=True)
-    # recommend = models.BooleanField(primary_key=False, blank=True)
+    rating = models.PositiveIntegerField(choices=RATES, blank=True, default=3, verbose_name='امتیاز')
+    recommendation = models.BooleanField(choices=RECOMMENDATIONS, blank=True, default=True, verbose_name='آیا این کتاب را به دیگران پیشنهاد میکنید؟')
+    publish = models.BooleanField(default=True)
 
     def __str__(self):
         return f'{self.user} : {self.text}'

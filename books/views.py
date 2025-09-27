@@ -17,7 +17,7 @@ class BooksListView(generic.ListView):
 
 def book_detail_view(request, pk):
     book = get_object_or_404(Book, pk=pk)
-    comments = book.comments.all().order_by('-datetime_created', )
+    comments = book.comments.filter(publish=True).order_by('-datetime_created', )
     comment_form = CommentForm(request.POST or None)
     if comment_form.is_valid():  # and request.user in CustomUser.objects.all():
         new_comment = comment_form.save(commit=False)
