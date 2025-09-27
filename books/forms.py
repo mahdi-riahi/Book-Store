@@ -1,9 +1,9 @@
 from django import forms
 
-from .models import Book
+from .models import Comment
 
 
-class BookForm(forms.ModelForm):
+class CommentForm(forms.ModelForm):
     class Meta:
-        model = Book
-        fields = ('title', 'author', 'description', 'price', 'cover', )
+        model = Comment
+        fields = ('text', )

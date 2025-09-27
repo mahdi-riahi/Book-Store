@@ -14,4 +14,4 @@ admin.site.register(Book, BookAdmin)
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
     ordering = ('-user', )
-    list_display = ('user', 'book', 'text', )
+    list_display = ('user', 'book', 'text', 'datetime_created',)

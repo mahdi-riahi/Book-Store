@@ -18,10 +18,19 @@ class Book(models.Model):
 
 
 class Comment(models.Model):
-    text = models.TextField()
+    # RATES = (
+    #     (1, 'Terrible'),
+    #     (2, 'Bad'),
+    #     (3, 'Average'),
+    #     (4, 'Good'),
+    #     (5, 'Awesome'),
+    # )
     user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE)
-    book = models.ForeignKey(Book, on_delete=models.CASCADE)
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='comments')
+    text = models.TextField(verbose_name=f'نظر شما درباره این کتاب')
     datetime_created = models.DateTimeField(auto_now_add=True)
+    # rate = models.PositiveIntegerField(choices=RATES, blank=True)
+    # recommend = models.BooleanField(primary_key=False, blank=True)
 
     def __str__(self):
         return f'{self.user} : {self.text}'
