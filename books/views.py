@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, reverse, redirect
 from django.views import generic
 from django.urls import reverse_lazy
+from django.core.paginator import Paginator
 
 from .models import Book
 from .forms import CommentForm
@@ -16,19 +17,25 @@ class BooksListView(generic.ListView):
 
 
 def book_detail_view(request, pk):
+    # find book obj
     book = get_object_or_404(Book, pk=pk)
+    # find book comments
     comments = book.comments.filter(publish=True).order_by('-datetime_created', )
+    # paginate comment
+    paginator = Paginator(comments, 5)
+    page_obj = paginator.get_page(request.GET.get('page'))
+    # comment form
     comment_form = CommentForm(request.POST or None)
     if comment_form.is_valid():  # and request.user in CustomUser.objects.all():
         new_comment = comment_form.save(commit=False)
         new_comment.user = request.user
         new_comment.book = book
         new_comment.save()
-        comment_form = CommentForm()
+        return redirect('book_detail', pk=pk)
     return render(request, 'books/book_detail.html', context={
         'book': book,
-        'comments': comments,
-        'comment_form': comment_form
+        'comment_form': comment_form,
+        'page_obj': page_obj,
     })
 
 

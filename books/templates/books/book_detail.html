@@ -32,6 +32,8 @@
                             <h3 class="align-self-center pt-2 text-muted align-self-md-end">
                                 {{ book.price }} دلار
                             </h3>
+                            <h5>میانگین امتیازات: {{ book.average_rating|floatformat:1 }}</h5>
+                            <h5>{{ book.star_rating }}</h5>
                         </div>
                     </div>
                 </div>
@@ -54,27 +56,55 @@
                         {% if not comments %}
                             <h6>هنوز نظری برای این کتاب ثبت نشده است.</h6>
                         {% endif %}
-                        {% for comment in comments %}
+                        {% for comment in page_obj %}
                             {% if comment.publish %}
-                            <div class="border-bottom mb-3">
-                                <h5 class="mb-3">{{ comment.user.username }}</h5>
-                                {% if comment.recommendation %}
-                                    <span class="badge bg-success mb-2">👍 این کتاب را پیشنهاد می کنم</span>
-                                {% else %}
-                                    <span class="badge bg-danger mb-2">👎 این کتاب را پیشنهاد نمی کنم</span>
-                                {% endif %}
-                                <div class="star-rating-display">
+                                <div class="border-bottom mb-3">
+                                    <h5 class="mb-3">{{ comment.user.username }}</h5>
+                                    {% if comment.recommendation %}
+                                        <span class="badge bg-success mb-2">👍 این کتاب را پیشنهاد می کنم</span>
+                                    {% else %}
+                                        <span class="badge bg-danger mb-2">👎 این کتاب را پیشنهاد نمی کنم</span>
+                                    {% endif %}
+                                    <div class="star-rating-display">
 
 
-                                    <span class="ms-2 text-muted">{{ comment.get_rating_display }}</span>
+                                        <span class="ms-2 text-muted">{{ comment.get_rating_display }}</span>
+                                    </div>
+                                    <h6 style="text-align: left">{{ comment.datetime_created }}</h6>
+                                    <p>{{ comment.text|linebreaksbr }}</p> <br>
                                 </div>
-                                <h6 style="text-align: left">{{ comment.datetime_created }}</h6>
-                                <p>{{ comment.text|linebreaksbr }}</p> <br>
-                            </div>
                             {% endif %}
                         {% endfor %}
                     </div>
                 </div>
+                <nav aria-label="...">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"><<</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.previous_page_number }}">{{ page_obj.previous_page_number }}</a>
+                            </li>
+                        {% endif %}
+
+                        <li class="page-item active">
+                            <a class="page-link" href="#" aria-current="page">{{ page_obj.number }}</a>
+                        </li>
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.next_page_number }}">{{ page_obj.next_page_number }}</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link">>></a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+
 
                 <div class="d-flex justify-content-center">
                     <div class="card shadow my-3 p-5 w-sm-75 w-100">

@@ -12,10 +12,6 @@
                         <div class="col-md-4 mt-5">
                             <a href="{{ book.get_absolute_url }}">
                                 <img src="
-
-
-
-
                                         {% if book.cover %}{{ book.cover.url }}{% else %}{% static 'icons/book.png' %}{% endif %}"
                                      class="img-fluid rounded-start" alt="...">
                             </a>
@@ -35,37 +31,34 @@
                     </div>
                 </div>
             {% endfor %}
-                <nav aria-label="...">
-                    <ul class="pagination justify-content-center">
-                        {% if page_obj.has_previous %}
-                            <li class="page-item">
-                                <a class="page-link"><<</a>
-                            </li>
-                            <li class="page-item">
-                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">{{ page_obj.previous_page_number }}</a>
-                            </li>
-                        {% endif %}
-
-                        <li class="page-item active">
-                            <a class="page-link" href="#" aria-current="page">{{ page_obj.number }}</a>
+            <nav aria-label="...">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link"><<</a>
                         </li>
+                        <li class="page-item">
+                            <a class="page-link"
+                               href="?page={{ page_obj.previous_page_number }}">{{ page_obj.previous_page_number }}</a>
+                        </li>
+                    {% endif %}
 
-                        {% if page_obj.has_next %}
-                            <li class="page-item">
-                                <a class="page-link" href="?page={{ page_obj.next_page_number }}">{{ page_obj.next_page_number }}</a>
-                            </li>
-                            <li class="page-item">
-                                <a class="page-link">>></a>
-                            </li>
-                        {% endif %}
-                    </ul>
-                </nav>
+                    <li class="page-item active">
+                        <a class="page-link" href="#" aria-current="page">{{ page_obj.number }}</a>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link"
+                               href="?page={{ page_obj.next_page_number }}">{{ page_obj.next_page_number }}</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link">>></a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
         </div>
     </div>
 
 {% endblock %}
-
-book.title|title
-
-
-book.price

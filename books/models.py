@@ -16,6 +16,19 @@ class Book(models.Model):
     def get_absolute_url(self):
         return reverse('book_detail', args=[self.id, ])
 
+    @property
+    def average_rating(self):
+        """Calculate average rating for the book"""
+        ratings = self.comments.exclude(rating__isnull=True).values_list('rating', flat=True)
+        if ratings:
+            return sum(ratings) / len(ratings)
+        return 0
+
+    @property
+    def star_rating(self):
+        avg = int(self.average_rating)
+        return '⭐' * avg + '☆' * (5 - avg)
+
 
 class Comment(models.Model):
     RATES = (
@@ -34,7 +47,8 @@ class Comment(models.Model):
     text = models.TextField(verbose_name=f'نظر شما درباره این کتاب')
     datetime_created = models.DateTimeField(auto_now_add=True)
     rating = models.PositiveIntegerField(choices=RATES, blank=True, default=3, verbose_name='امتیاز')
-    recommendation = models.BooleanField(choices=RECOMMENDATIONS, blank=True, default=True, verbose_name='آیا این کتاب را به دیگران پیشنهاد میکنید؟')
+    recommendation = models.BooleanField(choices=RECOMMENDATIONS, blank=True, default=True,
+                                         verbose_name='آیا این کتاب را به دیگران پیشنهاد میکنید؟')
     publish = models.BooleanField(default=True)
 
     def __str__(self):
