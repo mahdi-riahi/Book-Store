@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, reverse, redirect
 from django.views import generic
 from django.urls import reverse_lazy
 from django.core.paginator import Paginator
+from django.contrib.auth import get_user_model
 
 from .models import Book
 from .forms import CommentForm
@@ -26,7 +27,7 @@ def book_detail_view(request, pk):
     page_obj = paginator.get_page(request.GET.get('page'))
     # comment form
     comment_form = CommentForm(request.POST or None)
-    if comment_form.is_valid():  # and request.user in CustomUser.objects.all():
+    if comment_form.is_valid() and request.user in get_user_model().objects.all():
         new_comment = comment_form.save(commit=False)
         new_comment.user = request.user
         new_comment.book = book

@@ -9,6 +9,7 @@ class Book(models.Model):
     description = models.TextField(null=False, blank=False, verbose_name='توضیحات')
     price = models.DecimalField(decimal_places=2, max_digits=5, verbose_name='بهای کتاب')  # 999.99 $ xxx.xx
     cover = models.ImageField(upload_to='covers/', blank=True)
+    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE)
 
     def __str__(self):
         return f"{self.author} | {self.title}"
@@ -24,19 +25,14 @@ class Book(models.Model):
             return sum(ratings) / len(ratings)
         return 0
 
-    @property
-    def star_rating(self):
-        avg = int(self.average_rating)
-        return '⭐' * avg + '☆' * (5 - avg)
-
 
 class Comment(models.Model):
-    RATES = (
-        (1, 'افتضاح - 1/5 - ☆☆☆☆⭐'),
-        (2, 'ضعیف - 2/5 - ☆☆☆⭐⭐'),
-        (3, 'متوسط - 3/5 - ☆☆⭐⭐⭐'),
-        (4, 'خوب - 4/5 - ☆⭐⭐⭐⭐'),
-        (5, 'عالی - 5/5 - ⭐⭐⭐⭐⭐'),
+    RATINGS = (
+        (1, 'افتضاح'),
+        (2, 'ضعیف'),
+        (3, 'متوسط'),
+        (4, 'خوب'),
+        (5, 'عالی'),
     )
     RECOMMENDATIONS = (
         (True, 'بله'),
@@ -46,10 +42,10 @@ class Comment(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='comments')
     text = models.TextField(verbose_name=f'نظر شما درباره این کتاب')
     datetime_created = models.DateTimeField(auto_now_add=True)
-    rating = models.PositiveIntegerField(choices=RATES, blank=True, default=3, verbose_name='امتیاز')
+    rating = models.PositiveIntegerField(choices=RATINGS, blank=True, default=3, verbose_name='امتیاز')
     recommendation = models.BooleanField(choices=RECOMMENDATIONS, blank=True, default=True,
                                          verbose_name='آیا این کتاب را به دیگران پیشنهاد میکنید؟')
     publish = models.BooleanField(default=True)
 
     def __str__(self):
-        return f'{self.user} : {self.text}'
+        return f'{self.user}: {self.text}'

@@ -1,4 +1,5 @@
 from django import template
+from django.utils.safestring import mark_safe
 import re
 
 
@@ -29,3 +30,10 @@ def capitalize_sentences(value):
             capitalize_next = True
 
     return ''.join(result)
+
+
+@register.filter
+def star_show(value):
+    avg = int(value)
+    stars = '<i class="bi bi-star-fill"></i>' * avg + '<i class="bi bi-star"></i>' * (5-avg)
+    return mark_safe(f'<span class="star-rating-display">{stars}</span>')
